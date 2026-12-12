@@ -1,6 +1,6 @@
 # La misma página
 
-Prototipo en español para revisar los créditos de un cortometraje entre participantes que comparten un dispositivo. Funciona sin instalar dependencias.
+Prototipo en español para revisar los créditos de un cortometraje en un mismo dispositivo o mediante enlaces individuales. Funciona sin instalar dependencias.
 
 ## Probar en dos minutos
 
@@ -13,9 +13,15 @@ Prototipo en español para revisar los créditos de un cortometraje entre partic
 
 El proyecto usa HTML, CSS y JavaScript. Guarda una sola lista en el almacenamiento local del navegador. Usá una pestaña a la vez. Las aprobaciones son informales: cualquier persona con acceso al dispositivo puede cambiar la lista. Borrar los datos del navegador elimina el borrador. El archivo de texto exportado conserva los créditos finales.
 
-## Próxima etapa
+## Revisión desde el celular
 
-Probar el flujo con equipos de cortometrajes y evaluar enlaces individuales de revisión. La versión actual funciona en un solo dispositivo.
+Serví estos archivos en un alojamiento web estático con HTTPS. Para probar por Wi-Fi, también podés ejecutar `python -m http.server 8000` desde la carpeta del proyecto y abrir en la computadora la dirección IP local de esa computadora con el puerto 8000 (por ejemplo, `http://192.168.1.10:8000`). El celular debe poder acceder a esa misma dirección. La lista se guarda por dirección y navegador.
+
+1. En la lista, pulsá **Compartir revisión** y enviá el enlace por mensaje privado.
+2. El participante ve su nombre y rol. Al pulsar **Aprobar mi crédito**, recibe un código para devolver por mensaje.
+3. En la computadora original, pulsá **Registrar código** en esa fila y pegalo. Al editar el nombre o el rol, esa fila vuelve a pendiente y se descarta el código anterior.
+
+Cada enlace contiene una copia del nombre y rol y permite aprobar esa versión a quien lo reciba. Un enlace anterior sigue mostrando el texto original. El equipo tiene que enviar uno nuevo después de una corrección. No hay sincronización automática ni verificación de identidad.
 
 ## Licencia
 

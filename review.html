@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Revisar mi crédito · La misma página</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#222820;font:1rem/1.55 system-ui,sans-serif}main{max-width:42rem;margin:6vh auto;padding:1.5rem;border-top:.5rem solid #234e40}h1{font:normal 2.8rem/1.1 Georgia,serif}section{background:white;padding:1.5rem}h2,p{overflow-wrap:anywhere}h2{margin-bottom:0}#role{margin-top:.25rem}button,input{font:inherit;padding:.7rem;border-radius:.3rem}button{background:#234e40;color:white;border:0;cursor:pointer}input{width:100%}
+</style>
+<main><p>La misma página</p><h1>Revisá tu crédito</h1>
+<section id="card" hidden><h2 id="name"></h2><p id="role"></p>
+<p>Si querés corregir algo, escribile a quien te mandó el enlace. Si el nombre y el rol están bien, aprobá esta versión.</p>
+<button id="approve">Aprobar mi crédito</button>
+<div id="reply" hidden><p><label for="code">Copiá este código y mandáselo a quien organiza los créditos para que registre tu aprobación.</label></p><input id="code" readonly></div></section>
+<p id="error" role="status"></p></main>
+<script src="review.js"></script>
+<script>
+const field = id => document.getElementById(id);
+const data = new URLSearchParams(location.hash.slice(1));
+const token = data.get('token');
+if (/^[a-f0-9]{32}$/.test(token) && data.get('name') && data.get('role')) {
+  field('name').textContent = data.get('name');
+  field('role').textContent = data.get('role');
+  field('card').hidden = false;
+  field('approve').onclick = () => {
+    field('code').value = approvalCode(token);
+    field('reply').hidden = false;
+    field('approve').hidden = true;
+    field('code').select();
+  };
+} else field('error').textContent = 'El enlace está incompleto. Pedile uno nuevo al equipo.';
+</script>
+</html>

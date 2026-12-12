@@ -6,8 +6,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#222820;font:1rem/1.5 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:5vh 5vw}header{border-top:8px solid #234e40}h1{font:normal clamp(3rem,8vw,5rem)/1 Georgia,serif;margin:1.4rem 0}h2{font:normal 1.6rem Georgia,serif}section{background:white;border:1px solid #d5d7cb;padding:1.25rem;margin:1rem 0}form,.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}label{display:grid;gap:.3rem;flex:1}input,select,button{font:inherit;padding:.55rem;border:1px solid #839286;border-radius:4px}button{background:#244e40;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:default}li{padding:1rem 0;border-top:1px solid #d5d7cb}ul{list-style:none;padding:0}.actions{margin-top:.5rem}small{display:block}#status{color:#234e40}
 </style>
-<main><header><h1>La misma página</h1><p>Prepará los créditos de tu cortometraje. Cada participante puede revisar su nombre y rol en este dispositivo antes de la exportación.</p></header>
+<main><header><h1>La misma página</h1><p>Prepará los créditos de tu cortometraje. Cada participante puede revisar su nombre y rol en este dispositivo o desde un enlace personal antes de la exportación.</p></header>
 <section><h2>Agregar participante</h2><form id="add"><label>Nombre en pantalla<input id="person" required maxlength="120"></label><label>Rol<input id="role" required maxlength="120"></label><button>Agregar</button></form></section>
 <section><h2>Revisión de créditos</h2><p id="count"></p><ul id="list"></ul><button id="download" disabled>Descargar créditos (.txt)</button></section><p id="status" role="status"></p></main>
+<script>if (location.protocol === "file:") document.querySelector("header p").textContent = "Revisá los créditos en este dispositivo. Para compartir enlaces con celulares, abrí la página desde un servidor web como se indica en el README.";</script><script src="review.js"></script>
 <script src="app.js"></script>
 </html>

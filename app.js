@@ -41,9 +41,22 @@ function render() {
       const name = prompt('Nombre en pantalla', credit.name)?.trim();
       if (!name) return;
       const role = prompt('Rol', credit.role)?.trim();
-      if (role && (name !== credit.name || role !== credit.role)) edit(index, {name, role, approved:false});
+      if (role && (name !== credit.name || role !== credit.role)) edit(index, {name, role, approved:false, token:null});
     }));
     if (!credit.approved) actions.append(button('Aprobar mi crédito', () => edit(index, {approved:true})));
+    if (!credit.approved && /^https?:$/.test(location.protocol)) {
+      actions.append(button('Compartir revisión', () => {
+        const token = credit.token || newToken();
+        if (!credit.token && !edit(index, {token})) return;
+        prompt('Copiá y enviá este enlace personal al participante.', invitation(credit, token, location.href));
+      }));
+      if (credit.token) actions.append(button('Registrar código', () => {
+        const code = prompt('Pegá el código que te devolvió el participante.');
+        if (code === null) return;
+        if (acceptsApproval(credit, code)) edit(index, {approved:true, token:null});
+        else find('status').textContent = 'Ese código no corresponde a la versión actual de este crédito.';
+      }));
+    }
     actions.append(button('Quitar', () => {
       if (confirm('¿Quitar este crédito?')) save(credits.filter((_, i) => i !== index));
     }));
